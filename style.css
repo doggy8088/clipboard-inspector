@@ -1,193 +1,223 @@
-html {
-	text-size-adjust: none;
-	-webkit-text-size-adjust: none;
+/* New Dark Theme for Clipboard Inspector */
+
+:root {
+    --background: #121212;
+    --surface: #1e1e1e;
+    --foreground: #e0e0e0;
+    --muted: #b0b0b0;
+    --accent: #00bcd4;
+    --accent-hover: #00e5ff;
+    --border: #333333;
+    --code-bg: #282c34;
 }
 
-body {
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial,
-		sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-	line-height: 1.5;
-	padding: 2rem;
-	margin: 1rem auto;
-	max-width: 64rem;
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-	min-height: -webkit-fill-available;
-	box-sizing: border-box;
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-input,
-select,
-textarea,
-button,
-[contenteditable] {
-	font: inherit;
-	font-size: max(1em, 16px);
+/* Layout container */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
 }
 
-button {
-	appearance: none;
-	border: 0.1em solid;
-	padding: 0.25em 0.5em;
-	background: #f3f3f3;
-	color: #000;
-	white-space: nowrap;
-	box-shadow: 0.1em 0.1em currentColor;
+header {
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
-button:active {
-	background: #fe0;
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 0.25rem;
 }
 
-[contenteditable] {
-	white-space: nowrap;
-	padding: 0.25em 0.5em;
-	border: 1px dotted;
-	background: #fff;
-}
-
-button[disabled] {
-	color: #777;
-	cursor: not-allowed;
+header p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 1.1rem;
 }
 
 footer {
-	margin-top: auto;
-	padding: 2em 0;
-	border-top: 1px solid;
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    width: 100%;
 }
 
-a {
-	color: #006be4;
+/* Buttons */
+button {
+    background-color: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 0.25rem 0;
+    transition: background-color 0.2s ease;
 }
 
-#app {
-	margin: 1em 0;
+button:hover:not([disabled]) {
+    background-color: var(--accent-hover);
 }
 
-.mdn {
-	font-family: 'Source Code Pro', Consolas, monospace;
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-pre {
-	white-space: pre-wrap;
+/* Input and editable fields */
+[contenteditable] {
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px dashed var(--border);
+    padding: 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
 }
 
-kbd,
-code,
-pre {
-	font-family: 'Source Code Pro', Consolas, monospace;
-	margin: 0;
-}
-
-kbd {
-	border-bottom: 1px dotted;
-}
-
-.anno {
-	font-size: 0.6em;
-	font-weight: bold;
-	display: inline-block;
-	margin: 0 1em;
-}
-
-table {
-	border-collapse: collapse;
-	width: 100%;
-}
-
-table table {
-	font-size: 0.9em;
-}
-
-tr {
-	border-bottom: 1px solid #aaa;
-}
-
-table table tr {
-	border: none;
-}
-
-th,
-td {
-	text-align: left;
-	vertical-align: top;
-	padding: 0.5em 0;
-}
-
-.clipboard-section {
-	margin: 2em 0;
-}
-
-td img {
-	max-width: 100%;
-}
-
+/* Intro message */
 .intro-msg {
-	background: #fe0;
-	border: 0.15em solid;
-	padding: 1em 2em;
-}
-
-.intro-msg > * {
-	margin: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 2rem;
 }
 
 .intro-msg h2 {
-	font-size: 1em;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.4rem;
+    color: var(--accent);
 }
 
 .intro-msg ul {
-	padding: 0;
+    margin: 0;
+    padding-left: 1.2rem;
+    list-style: disc;
 }
 
 .intro-msg li {
-	margin: 0.5em 0;
+    margin: 0.4rem 0;
 }
 
-h1 {
-	font-size: 2em;
-	line-height: 1.2;
+kbd {
+    background-color: var(--code-bg);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+    font-size: 0.95rem;
+    font-family: 'Source Code Pro', Consolas, monospace;
 }
 
-@supports (width: max-content) {
-	h1 {
-		width: max-content;
-		border: 0.1em solid;
-		padding: 0.2em;
-		transform: rotate(-3deg);
-		background: #fe0;
-		box-shadow: 0.1em 0.1em currentColor;
-	}
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--border);
 }
 
-h1 + p {
-	font-size: 1.4em;
-	max-width: 60ch;
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    word-break: break-all;
+}
+
+th {
+    background-color: #1f2933;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Code blocks */
+pre, code {
+    font-family: 'Source Code Pro', Consolas, monospace;
+    background-color: var(--code-bg);
+    color: #cddbf6;
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin: 0.25rem 0;
+    display: block;
+    overflow-x: auto;
+}
+
+pre {
+    white-space: pre-wrap;
 }
 
 .cb-entry {
-	padding: 0.5em;
-	background: #f3f3f3;
-	color: #444;
-	tab-size: 2;
-	-moz-tab-size: 2;
-	-webkit-tab-size: 2;
-	word-break: break-all;
-	margin: -0.5em 0;
+    background-color: var(--code-bg);
+    color: #cddbf6;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin: 0;
 }
 
 .cb-copy {
-	padding: 0.5em 0.5em 0.5em 0;
+    margin-top: 0.25rem;
 }
 
-@media (max-width: 60ch) {
-	html {
-		font-size: 90%;
-	}
-	body {
-		padding: 1rem;
-		margin: 0;
-	}
+/* Clipboard section headings */
+.clipboard-summary h2, .clipboard-section h3 {
+    color: var(--accent);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.anno {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+}
+
+/* Links */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
 }
